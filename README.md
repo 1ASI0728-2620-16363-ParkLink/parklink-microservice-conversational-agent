@@ -4,13 +4,13 @@ Implementa el asistente de ParkLink para buscar espacios y proponer acciones de 
 
 ## Responsabilidades
 
-- Usa un entorno OpenCode aislado para interpretar intenciones y servicios deterministas para obtener datos reales.
+- Solicita a Nemotron una intención estructurada mediante NVIDIA NIM y la valida antes de consultar los servicios de negocio.
 - Consulta los servicios de búsqueda y reservas, guarda propuestas y publica comandos tras la confirmación.
 - Una propuesta o un comando aceptado no demuestra que una reserva o pago se haya completado.
 
 ## Tecnologías
 
-TypeScript, NestJS, PostgreSQL, RabbitMQ y SDK de OpenCode.
+TypeScript, NestJS, PostgreSQL, RabbitMQ y NVIDIA NIM.
 
 ## Arquitectura C4
 
@@ -34,6 +34,8 @@ npm ci
 npm run build:shared
 npm run build -w @parklink/conversational-agent-service
 ```
+
+Configure `NVIDIA_API_KEY` en el entorno del servidor. El [flujo de LINK](https://github.com/1ASI0728-2620-16363-ParkLink/parklink-platform/blob/main/docs/copilot.md) describe la solicitud de inferencia y el proceso de confirmación.
 
 ## Relación con el proyecto
 

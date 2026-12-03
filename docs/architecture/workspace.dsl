@@ -4,11 +4,11 @@ workspace "ParkLink architecture" "C4 container view of the current local implem
         owner = person "Parking owner" "Publishes spaces and monitors activity."
         support = person "Support operator" "Reviews audit records."
         osm = softwareSystem "OpenStreetMap" "Provides map tiles."
-        opencode = softwareSystem "OpenCode runtime" "Interprets conversational intents."
+        nvidia = softwareSystem "NVIDIA NIM" "Interprets conversational intents."
         provider = softwareSystem "Payment provider" "Optional provider integration; sandbox is the local default."
         parklink = softwareSystem "ParkLink" "Parking marketplace" {
             mobile = container "Mobile application" "Search, bookings, account and Copilot." "Flutter"
-            web = container "Owner dashboard" "Read-only monitoring interface." "React"
+            web = container "Owner dashboard" "Parking publication and owner activity." "React"
             gateway = container "API Gateway" "Authenticates and routes client requests." "NestJS"
             identity = container "Identity service" "Accounts, credentials and roles." "NestJS"
             supply = container "Parking supply service" "Owner publications and revisions." "NestJS"
@@ -63,12 +63,12 @@ workspace "ParkLink architecture" "C4 container view of the current local implem
         broker -> audit "Delivers domain events" "AMQP"
         agent -> discovery "Requests search results" "HTTP"
         agent -> reservation "Queries operations and reservations" "HTTP"
-        agent -> opencode "Requests intent interpretation" "HTTP"
+        agent -> nvidia "Requests intent interpretation" "HTTPS"
         payment -> provider "Can call provider adapter" "HTTPS"
     }
     views {
         container parklink "Containers" "Conversational agent service in the ParkLink system" {
-            include mobile gateway agent agentdb discovery reservation broker opencode
+            include mobile gateway agent agentdb discovery reservation broker nvidia
             autoLayout lr
         }
     }
